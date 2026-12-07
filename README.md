@@ -19,9 +19,10 @@
 
 > **배포·운영** — EC2 한 대에 컨테이너 4개(nginx·certbot·frontend·backend)로 실서비스를 HTTPS로 운영
 
-- 서버에서 빌드하다 **메모리 부족으로 배포가 실패** → 소스맵 생성 생략 + 힙 상한으로 해결
-- `git pull` 실패로 배포가 멈추던 문제 → 서버를 항상 원격과 같게 맞추도록 배포 스크립트 변경
-- 비밀 값은 GitHub Secrets로 분리, 로그인은 IP당 15분 20회 제한
+- GitHub Actions로 **2개월여 동안 155회 배포** (성공 129 · 실패 25)
+- **502 장애 진단**: 컨테이너 상태 → 앱 로그 → Nginx 로그 순으로 좁혀 원인 2개(충돌 마커, 프론트 바인딩)를 찾아 해결
+- 서버에서 빌드하다 **메모리 부족으로 배포가 실패** → 소스맵 생성 생략 + 힙 상한으로 16분 만에 복구
+- 비밀 값은 GitHub Secrets로 분리, 외부 포트는 Nginx만 공개, 로그인은 IP당 15분 20회 제한
 
 `EC2` `Docker Compose` `Nginx` `Let's Encrypt` `GitHub Actions` `Express` `MongoDB Atlas`
 
