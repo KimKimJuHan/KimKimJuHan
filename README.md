@@ -2,9 +2,9 @@
 
 서비스를 직접 배포하고, 장애가 나면 로그를 따라가 원인을 찾는 일을 해 왔습니다.
 
-- **운영**: 졸업작품을 AWS EC2 + Docker Compose로 약 3개월 운영 (2026년 4~6월 GitHub Actions 배포 155회)
-- **장애 대응**: 502, 컨테이너 재시작 반복, 빌드 메모리 부족을 로그로 원인을 찾아 해결
-- **보안 업무**: 사이버보안 관제(CERT) 18개월 교대근무. 차단 정책 반영, 모니터링·보고, 백업과 초동 조치
+- 운영: 졸업작품을 AWS EC2 + Docker Compose로 약 3개월 운영 (2026년 4~6월 GitHub Actions 배포 155회)
+- 장애 대응: 502, 컨테이너 재시작 반복, 빌드 메모리 부족을 로그로 원인을 찾아 해결
+- 보안 업무: 사이버보안 관제(CERT) 18개월 교대근무. 차단 정책 반영, 모니터링·보고, 백업과 초동 조치
 
 `AWS EC2` `Docker Compose` `Nginx` `Linux` `GitHub Actions` · `Node.js` `Spring Boot` `Django` `FastAPI` · `PostgreSQL` `MongoDB` `Redis`
 
