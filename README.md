@@ -1,9 +1,11 @@
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" width="100%" alt="김주한, 클라우드·인프라 엔지니어 지망">
+  <img src="assets/header-light.svg" width="100%" alt="김주한, 클라우드·인프라 엔지니어 지망. AWS에서 약 3개월 운영, 팀 전체 자동 배포 100회 이상 실행, 배포 실패 후 16분 만에 수정 배포, 외부에 연 포트 2개">
 </picture>
 </p>
+
+<sub>졸업작품 AuraProject 기준입니다.</sub>
 
 서버와 네트워크 운영으로 시작해, 배포 자동화와 모니터링까지 맡는 DevOps 엔지니어로 성장하고 싶습니다.
 
@@ -32,14 +34,14 @@
 </picture>
 </p>
 
-약 3개월간 운영할 때의 구성입니다. 외부에는 Nginx만 열고, 접속 정보는 코드 저장소에서 분리했습니다.
+약 3개월간 운영할 때의 구성입니다. 컨테이너 4개 중 Nginx의 80·443 포트만 외부에 열고, 접속 정보는 코드 저장소에서 분리했습니다.
 
 **운영하면서 해결한 문제**
 
-| 문제 | 어떻게 확인했나 | 조치 |
+| 문제 | 어떻게 확인했나 | 조치와 결과 |
 |---|---|---|
-| 사이트 전체가 502 오류 | 백엔드 로그에서 코드 오류를 찾아 고친 뒤에도 그대로여서, Nginx 로그로 프론트엔드 연결이 거부된 것까지 확인 | 코드 오류와 프론트엔드 연결 설정을 모두 수정 |
-| 배포가 중간에 실패 | 서버에서 화면을 빌드하는 순간 메모리가 부족한 것을 확인 | 필요 없는 파일 생성을 끄고 빌드 메모리를 제한 |
+| 사이트 전체가 502 오류 | 백엔드 로그에서 코드 오류를 찾아 고친 뒤에도 그대로여서, Nginx 로그로 프론트엔드 연결이 거부된 것까지 확인 | 원인 2개를 모두 고쳐 사이트를 다시 열었고, 같은 날 외부 포트를 Nginx만 남기고 닫음 |
+| 배포가 중간에 실패 | 서버에서 화면을 빌드하는 순간 메모리가 부족한 것을 확인 | 소스맵 생성을 끄고 빌드 메모리를 1,024MB로 제한해, **실패 16분 뒤** 수정 배포에 성공 |
 
 [코드와 자세한 설명](https://github.com/KimKimJuHan/AuraProject) · [API 명세](https://github.com/KimKimJuHan/AuraProject/blob/main/docs/API.md) · [DB 명세](https://github.com/KimKimJuHan/AuraProject/blob/main/docs/DATABASE.md)
 
@@ -47,10 +49,10 @@
 
 | 프로젝트 | 맡은 일 | 기술 |
 |---|---|---|
-| [**김치 이물<br>검사 서비스**](https://github.com/kimss5328-max/4_Vison)<br>2026.10 ~ 진행 중<br>5인 팀 | 사진에서 이물을 찾아 결과를 돌려주는 AI 추론 서버. 요청 번호를 로그에 남겨 검사 한 건을 웹 서버부터 AI 서버까지 이어서 볼 수 있게 했습니다. | Python, FastAPI, YOLO, Docker Compose |
+| [**김치 이물<br>검사 서비스**](https://github.com/kimss5328-max/4_Vison)<br>2026.10 ~ 진행 중<br>5인 팀 | 사진에서 이물을 찾아 결과를 돌려주는 AI 추론 서버. 요청 번호를 로그에 남겨 검사 한 건을 웹 서버부터 AI 서버까지 이어서 볼 수 있게 했습니다. AI 서버가 멈췄을 때 상태 확인이 기다리는 시간은 **5초에서 2초로** 줄였습니다. | Python, FastAPI, YOLO, Docker Compose |
 | [**동작 인식<br>웹 서비스**](https://github.com/KimKimJuHan/Vision-action-platform)<br>2026.11<br>5인 팀 | 영상을 읽어 관절 위치를 뽑고 동작을 판별하는 부분. 개인 저장소에서 만든 코드가 팀 작업의 바탕이 됐습니다. | Django, FastAPI, Celery, Docker Compose |
 
 ## 그 밖의 저장소
 
 - [ticketrush](https://github.com/KimKimJuHan/ticketrush): 좌석 100석에 1,000명이 동시에 몰리는 상황을 재현하고 측정한 예매 서버 (개인, 진행 중)
-- [beans-resnet18-fastapi](https://github.com/KimKimJuHan/beans-resnet18-fastapi): 같은 이미지 분류 모델을 두 방식으로 서빙해 응답 시간을 비교한 과제
+- [beans-resnet18-fastapi](https://github.com/KimKimJuHan/beans-resnet18-fastapi): 이미지 분류 API의 응답 시간을 측정한 과제. Redis 캐시를 쓰면 **20.2ms에서 1.5ms로** 줄었습니다 (로컬, 5회 중앙값)
